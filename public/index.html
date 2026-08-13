@@ -1,0 +1,8 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Compras de La Cisterna</title><link rel="stylesheet" href="/styles.css"></head><body><main>
+<header><div><p class="eyebrow">Transparencia de compras públicas</p><h1>La Cisterna compra</h1></div><div class="update" id="update">Cargando datos…</div></header>
+<section class="controls"><label>Año<select id="year"></select></label><label>Mecanismo<select id="mechanism"><option value="">Todos</option></select></label><label>Unidad<select id="unit"><option value="">Todas</option></select></label><label>Estado<select id="status"><option value="">Todos</option></select></label></section>
+<section class="stats"><article><span>Monto comprometido</span><strong id="total">—</strong></article><article><span>Órdenes</span><strong id="count">—</strong></article><article><span>Proveedores</span><strong id="suppliers">—</strong></article><article><span>Ticket mediano</span><strong id="median">—</strong></article></section>
+<section class="layout"><div><h2>Ritmo mensual</h2><div id="months" class="bars"></div></div><div><h2>Proveedores principales</h2><div id="ranking" class="ranking"></div></div></section>
+<section><div class="section-head"><h2>Órdenes de mayor monto</h2><button id="download">Descargar CSV filtrado</button></div><div class="table-wrap"><table><thead><tr><th>Fecha / OC</th><th>Detalle</th><th>Proveedor</th><th>Estado</th><th>Monto</th></tr></thead><tbody id="orders"></tbody></table></div></section>
+<footer>Fuente: Dirección ChileCompra. Los montos corresponden a compromisos de compra, no a pagos efectivos.</footer>
+</main><script type="module" src="/app.js"></script></body></html>
