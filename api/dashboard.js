@@ -1,4 +1,4 @@
-import { db } from "./_lib/supabase.js";
+import { db, dbAll } from "./_lib/supabase.js";
 
 export default async function handler(req, res) {
   try {
@@ -6,7 +6,7 @@ export default async function handler(req, res) {
     const from = `${year}-01-01T00:00:00Z`;
     const to = `${year + 1}-01-01T00:00:00Z`;
     const [orders, sync] = await Promise.all([
-      db(`dashboard_orders?sent_at=gte.${encodeURIComponent(from)}&sent_at=lt.${encodeURIComponent(to)}&order=sent_at.desc&limit=10000`, { method: "GET" }),
+      dbAll(`dashboard_orders?sent_at=gte.${encodeURIComponent(from)}&sent_at=lt.${encodeURIComponent(to)}&order=sent_at.desc`),
       db("sync_runs?status=in.(success,partial)&order=finished_at.desc&limit=1", { method: "GET" }),
     ]);
     res.setHeader("Cache-Control", "s-maxage=300, stale-while-revalidate=900");
